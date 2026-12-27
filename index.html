@@ -21,9 +21,91 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#FAFAFA] text-[#18181B] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <button class="brand" data-nav="home">Fieldnote</button>
+
+        <nav class="main-nav" aria-label="Primary">
+          <button class="nav-link active" data-nav="home">Courses</button>
+          <button class="nav-link" data-nav="learning">My Learning</button>
+          <button class="nav-link" data-nav="manage">Manage</button>
+          <button class="nav-link" id="auth-nav-btn">Sign In</button>
+        </nav>
+
+        <div class="header-actions">
+          <button class="btn btn-primary" id="open-cart-btn">
+            Bag (<span id="cart-count" class="tabular">0</span>)
+          </button>
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">Menu</button>
+        </div>
+      </div>
+
+      <div class="mobile-nav hidden" id="mobile-nav">
+        <button class="mobile-link" data-nav="home">Courses</button>
+        <button class="mobile-link" data-nav="learning">My Learning</button>
+        <button class="mobile-link" data-nav="manage">Manage</button>
+        <button class="mobile-link" id="mobile-auth-btn">Sign In</button>
+      </div>
+    </header>
+
+    <main id="app-main"></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Fieldnote</p>
+          <p class="muted small">© <span id="year"></span> Fieldnote Academy. All rights reserved.</p>
+        </div>
+        <div class="footer-links">
+          <button data-nav="home">Courses</button>
+          <button data-nav="learning">My Learning</button>
+          <button data-nav="manage">Manage Store</button>
+          <button id="footer-auth-btn">Sign In</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart & Checkout Slide-Over Drawer -->
+    <div class="overlay hidden" id="cart-overlay" role="dialog" aria-modal="true" aria-label="Shopping bag">
+      <div class="drawer" id="cart-drawer">
+        <div class="drawer-head">
+          <h2 class="drawer-title" id="cart-title">Your Bag (0)</h2>
+          <button class="icon-btn" id="close-cart-btn" aria-label="Close bag">×</button>
+        </div>
+        <div class="drawer-body" id="cart-body"></div>
+        <div class="drawer-foot" id="cart-foot"></div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="overlay overlay-center hidden" id="auth-overlay" role="dialog" aria-modal="true" aria-label="Account">
+      <div class="modal" id="auth-modal">
+        <button class="icon-btn modal-close" id="close-auth-btn" aria-label="Close modal">×</button>
+        <div id="auth-content"></div>
+      </div>
+    </div>
+
+    <!-- Course Editor Modal -->
+    <div class="overlay overlay-center hidden" id="editor-overlay" role="dialog" aria-modal="true" aria-label="Course editor">
+      <div class="modal" id="editor-modal">
+        <button class="icon-btn modal-close" id="close-editor-btn" aria-label="Close editor">×</button>
+        <div id="editor-content"></div>
+      </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="overlay overlay-center hidden" id="cert-overlay" role="dialog" aria-modal="true" aria-label="Certificate">
+      <div class="modal modal-wide" id="cert-modal">
+        <div id="cert-content"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast" role="status"></div>
+
+    <script type="module" src="./script.js"></script>
   </body>
 </html>
