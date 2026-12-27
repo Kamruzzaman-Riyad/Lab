@@ -1,0 +1,6 @@
+{
+  "name": "Fieldnote",
+  "description": "An editorial e-commerce storefront and learning portal for selling online courses, powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
